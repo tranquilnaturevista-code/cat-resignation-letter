@@ -37,6 +37,10 @@ def validate(line: str) -> None:
     """Raise ValueError if *line* would fail the gate or the brief."""
     if not line.strip():
         raise ValueError("entry line is blank or whitespace only")
+    if line != line.strip():
+        # Leading/trailing whitespace would waste gate characters and
+        # could read as a formatting accident to the judge.
+        raise ValueError("entry line has leading/trailing whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
     if not MIN_CHARS <= len(line) <= MAX_CHARS:
